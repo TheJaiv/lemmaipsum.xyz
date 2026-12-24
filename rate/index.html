@@ -15,6 +15,7 @@
   <h1>Player ratings</h1>
   <span id="who"></span>
   <span id="progress"></span>
+  <button id="show-changes" type="button" hidden>Changes</button>
 </header>
 <p id="message" role="status"></p>
 <main id="main" hidden>
@@ -41,7 +42,7 @@
     <button id="back" type="button">Back to list</button>
     <h2 id="name"></h2>
     <p id="about" class="quiet"></p>
-    <p class="quiet">Numbers are filled in already. Change only what you think is wrong; a change is saved
+    <p id="help" class="quiet">Numbers are filled in already. Change only what you think is wrong; a change is saved
       as your vote at once. Confirm if the numbers look right.</p>
     <div id="fields"></div>
     <div class="actions">
@@ -53,8 +54,24 @@
       next, n next unrated, j/k next or previous player, / search, Esc leave a box.</p>
     <h3>Similar players</h3>
     <div class="scroll"><table id="similar"></table></div>
+    <div id="player-history" hidden>
+      <h3>Changes to this player</h3>
+      <ul id="player-changes" class="changes"></ul>
+      <p id="player-changes-note" class="quiet"></p>
+      <button id="player-changes-more" type="button" hidden>Show older</button>
+    </div>
   </section>
 </main>
+<section id="changes" aria-labelledby="changes-title" hidden>
+  <h2 id="changes-title">Changes</h2>
+  <div class="filters">
+    <label>Player <input id="changes-player" type="search" autocomplete="off" placeholder="name" maxlength="100"></label>
+    <label>Rater <select id="changes-rater"><option value="">All</option></select></label>
+  </div>
+  <ul id="all-changes" class="changes"></ul>
+  <p id="all-changes-note" class="quiet"></p>
+  <button id="all-changes-more" type="button" hidden>Show older</button>
+</section>
 <script src="app.js"></script>
 </body>
 </html>
