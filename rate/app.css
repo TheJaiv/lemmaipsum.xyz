@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1a1a1a, #e6e6e6);
+  --quiet: light-dark(#666, #999);
+  --line: light-dark(#d6d6d6, #383838);
+  --page: light-dark(#fff, #161616);
+  --hover: light-dark(#f2f2f2, #222);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.4 system-ui, sans-serif;
+}
+
+[hidden] { display: none !important; }
+h1 { font-size: 17px; margin: 0; }
+h2 { font-size: 20px; margin: 0; }
+h3 { font-size: 15px; margin: 24px 0 6px; }
+.quiet { color: var(--quiet); margin: 4px 0 8px; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+#message { margin: 6px 0; min-height: 1.4em; }
+
+input, select, button {
+  font: inherit;
+  color: inherit;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 5px 8px;
+}
+
+button { cursor: pointer; }
+button:hover { background: var(--hover); }
+button:disabled { color: var(--quiet); cursor: default; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+
+main {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.filters label { display: grid; gap: 2px; }
+.filters label.wide { flex-basis: 100%; }
+.filters label.check { display: flex; gap: 6px; align-items: center; padding: 6px 0; }
+#search { width: 100%; }
+
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: calc(100vh - 230px);
+  min-height: 240px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+
+/* skip layout for rows that are off screen, the list is a couple of thousand long */
+#list li { content-visibility: auto; contain-intrinsic-size: auto 33px; }
+
+#list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+#list button[aria-current="true"] { background: var(--hover); font-weight: 600; }
+#list .mark { color: var(--quiet); font-weight: 400; white-space: nowrap; }
+
+#back { display: none; margin-bottom: 8px; }
+#player { max-width: 640px; }
+
+fieldset { border: 0; border-top: 1px solid var(--line); padding: 8px 0; margin: 0; min-width: 0; }
+legend { font-weight: 600; padding: 0 8px 0 0; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 3.6em auto 9em;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.row label small { display: block; color: var(--quiet); }
+.row input { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.row button { min-width: 2.8em; }
+.row .state { color: var(--quiet); font-size: 13px; }
+.row.voted input { font-weight: 700; border-color: var(--text); }
+.row.voted .state { color: var(--text); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; font-size: 13px; }
+td button { border: 0; padding: 0; text-decoration: underline; }
+td.voted { font-weight: 700; }
+
+@media (max-width: 720px) {
+  body { padding: 10px; font-size: 16px; }
+  main { display: block; }
+  #player { display: none; }
+  body.open #player { display: block; }
+  body.open #browse { display: none; }
+  #back { display: inline-block; }
+  #list { height: auto; overflow: visible; }
+  #list li { contain-intrinsic-size: auto 42px; }
+  .keys { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr) auto 3.4em auto; }
+  .row .state { grid-column: 1 / -1; margin-top: -4px; }
+  .row button, .row input, .actions button, #list button, .filters button, .filters select, #back { min-height: 42px; }
+}

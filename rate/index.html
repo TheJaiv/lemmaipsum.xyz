@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://rate.sajax.tech; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player ratings</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Player ratings</h1>
+  <span id="who"></span>
+  <span id="progress"></span>
+</header>
+<p id="message" role="status"></p>
+<main id="main" hidden>
+  <section id="browse" aria-label="Players">
+    <div class="filters">
+      <label class="wide">Search <input id="search" type="search" autocomplete="off" placeholder="name"></label>
+      <label>Role
+        <select id="role">
+          <option value="">All</option>
+          <option value="batter">Batters</option>
+          <option value="keeper">Wicketkeepers</option>
+          <option value="allrounder">All-rounders</option>
+          <option value="pace">Pace bowlers</option>
+          <option value="spin">Spin bowlers</option>
+        </select>
+      </label>
+      <label class="check"><input id="unrated" type="checkbox"> Unrated only</label>
+      <button id="next-top" type="button">Next unrated</button>
+    </div>
+    <p id="count" class="quiet"></p>
+    <ul id="list"></ul>
+  </section>
+  <section id="player" aria-label="Selected player">
+    <button id="back" type="button">Back to list</button>
+    <h2 id="name"></h2>
+    <p id="about" class="quiet"></p>
+    <p class="quiet">Numbers are filled in already. Change only what you think is wrong; a change is saved
+      as your vote at once. Confirm if the numbers look right.</p>
+    <div id="fields"></div>
+    <div class="actions">
+      <button id="confirm" type="button">Confirm all and next</button>
+      <button id="next" type="button">Next unrated</button>
+      <button id="clear" type="button">Remove my votes</button>
+    </div>
+    <p class="keys quiet">Keys: Tab between numbers, Up/Down change by 1 (with Shift by 5), Enter confirm and
+      next, n next unrated, j/k next or previous player, / search, Esc leave a box.</p>
+    <h3>Similar players</h3>
+    <div class="scroll"><table id="similar"></table></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
